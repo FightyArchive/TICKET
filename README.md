@@ -6,7 +6,7 @@ Runs on Bukkit/Spigot, Paper and Folia, 1.21.11 to 26.4, Java 21 or newer. Needs
 
 ## Install
 
-Put `TICKET.jar` into the `plugins` folder and restart the server.
+Download [`downloads/TICKET.jar`](downloads/TICKET.jar), put it into the `plugins` folder and restart the server.
 
 ## Features
 
@@ -42,4 +42,4 @@ Put `TICKET.jar` into the `plugins` folder and restart the server.
 
 ## Build
 
-`mvn package` creates `target/TICKET.jar`. GitHub Actions also starts real servers with the plugin and lets a bot click through the menus. The finished jar is under Actions → latest run → Artifacts.
+`mvn package` creates `target/TICKET.jar`. GitHub Actions also starts real servers with the plugin and lets a bot click through the menus. If everything passes, it saves the jar to `downloads/`.

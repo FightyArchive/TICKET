@@ -65,6 +65,26 @@ jobs:
           (cd test-server && npm install --no-save --no-audit --no-fund mineflayer@4)
           test-server/run.sh "$PWD/server.jar" "$PWD/TICKET.jar" "${{ matrix.bot }}"
 
+  # Puts the tested jar into downloads/ so it can be taken straight from the repository.
+  # Pushes made with the workflow token don't start another run.
+  save-jar:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: server-test
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/download-artifact@v4
+        with: { name: TICKET, path: downloads }
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add downloads/TICKET.jar
+          git diff --cached --quiet && exit 0
+          git commit -m "Update TICKET.jar"
+          git push
+
   release:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: server-test
