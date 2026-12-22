@@ -1,0 +1,292 @@
+# Every menu, item, slot and text. Slots start at 0 (top left).
+# Colors: & codes and &#RRGGBB. Restart or /ticket reload to apply.
+
+# Turns item names and titles into ꜱᴍᴀʟʟ ᴄᴀᴘꜱ
+small-caps: true
+date-format: 'dd.MM.yyyy HH:mm'
+
+main:
+  title: 'Tickets'
+  rows: 3
+  create:
+    slot: 11
+    material: WRITABLE_BOOK
+    name: '&#55FF7FCreate ticket'
+    lore: ['&7Tell our team what''s wrong', '', '&f{open}&7/&f{max} &7tickets open', '', '&#55FF7FClick to create']
+  mine:
+    slot: 13
+    # Slot for players who don't see the staff button
+    player-slot: 15
+    material: BOOK
+    name: '&#55C8FFMy tickets'
+    lore: ['&7Your tickets and our answers', '', '&f{unread} &7unread', '', '&#55C8FFClick to view']
+  staff:
+    slot: 15
+    material: COMPASS
+    name: '&#FFC93CStaff queue'
+    lore: ['&7All tickets of the server', '', '&f{waiting} &7waiting for an answer', '', '&#FFC93CClick to open']
+  admin:
+    slot: 26
+    material: COMPARATOR
+    name: '&#FF5C5CSettings'
+    lore: ['&7Limits, sounds and categories', '', '&#FF5C5CClick to open']
+
+categories:
+  title: 'Choose a category'
+  item:
+    lore: ['&7{description}', '', '&fClick to choose']
+
+players:
+  title: 'Who do you report?'
+  rows: 6
+  item:
+    name: '&#FF5C5C{player}'
+    lore: ['', '&fClick to report']
+  skip:
+    slot: 49
+    material: NAME_TAG
+    name: '&fPlayer is offline'
+    lore: ['&7Write the name in your ticket', '', '&fClick to continue']
+
+list:
+  title: 'My tickets'
+  staff-title: 'Staff queue'
+  rows: 6
+  item:
+    name: '&f#{id} {category}'
+    lore: ['&7Player: &f{player}', '&7Status: {status}', '&7Priority: {priority}', '&7Staff: &f{staff}', '&7Last change: &f{updated}', '', '&f{message}', '', '{unread}', '&fClick to open']
+  unread: '&#FFC93CNew message'
+  empty:
+    slot: 22
+    material: MINECART
+    name: '&7No tickets here'
+    lore: []
+  filter-status:
+    slot: 48
+    material: HOPPER
+    name: '&#55C8FFStatus'
+    lore: ['&7Showing: &f{value}', '', '&fClick to change']
+  filter-category:
+    slot: 49
+    material: CHEST
+    name: '&#55C8FFCategory'
+    lore: ['&7Showing: &f{value}', '', '&fClick to change']
+  sort:
+    slot: 50
+    material: CLOCK
+    name: '&#55C8FFSort'
+    lore: ['&7Sorted by: &f{value}', '', '&fClick to change']
+
+ticket:
+  title: 'Ticket #{id}'
+  rows: 6
+  message-player:
+    material: PAPER
+    name: '&f{player}'
+    lore: ['&8{time}', '', '&7{message}']
+  message-staff:
+    material: MAP
+    name: '&#55C8FF{player} &8(Staff)'
+    lore: ['&8{time}', '', '&f{message}']
+  message-note:
+    material: FILLED_MAP
+    name: '&#FFC93C{player} &8(Staff note)'
+    lore: ['&8{time}', '&8Hidden from the player', '', '&f{message}']
+  info:
+    slot: 49
+    material: BOOK
+    name: '&f#{id} {category}'
+    lore: ['&7Player: &f{player}', '&7Reported: &f{target}', '&7Status: {status}', '&7Priority: {priority}', '&7Staff: &f{staff}', '&7Created: &f{created}', '&7Rating: {rating}']
+  reply:
+    slot: 48
+    material: WRITABLE_BOOK
+    name: '&#55FF7FReply'
+    lore: ['&7Write an answer in the chat', '', '&#55FF7FClick to write']
+  close:
+    slot: 50
+    material: BARRIER
+    name: '&#FF5C5CClose ticket'
+    lore: ['&7The problem is solved', '', '&#FF5C5CClick to close']
+  reopen:
+    slot: 50
+    material: LIME_DYE
+    name: '&#55FF7FReopen ticket'
+    lore: ['', '&#55FF7FClick to reopen']
+  rate:
+    slot: 48
+    material: NETHER_STAR
+    name: '&#FFC93CRate our support'
+    lore: ['&7How did we do?', '', '&#FFC93CClick to rate']
+  claim:
+    slot: 38
+    material: LEAD
+    name: '&#55C8FFClaim'
+    lore: ['&7Staff: &f{staff}', '', '&fClick to claim or release']
+  priority:
+    slot: 39
+    material: REDSTONE_TORCH
+    name: '&#FFC93CPriority'
+    lore: ['&7Now: {priority}', '', '&fClick to change']
+  note:
+    slot: 40
+    material: NAME_TAG
+    name: '&#FFC93CStaff note'
+    lore: ['&7Only staff can read it', '', '&fClick to write']
+  teleport:
+    slot: 41
+    material: ENDER_PEARL
+    name: '&#C9A7FFTeleport'
+    lore: ['&7Created in: &f{world}', '', '&fLeft click: &7where it was created', '&fRight click: &7to the player']
+  delete:
+    slot: 42
+    material: LAVA_BUCKET
+    name: '&#FF5C5CDelete ticket'
+    lore: ['&7This can''t be undone', '', '&#FF5C5CClick to delete']
+
+confirm:
+  title-close: 'Close ticket #{id}?'
+  title-delete: 'Delete ticket #{id}?'
+  title-category: 'Delete this category?'
+  rows: 3
+  no:
+    slot: 11
+    material: RED_STAINED_GLASS_PANE
+    name: '&#FF5C5CCancel'
+    lore: []
+  yes:
+    slot: 15
+    material: LIME_STAINED_GLASS_PANE
+    name: '&#55FF7FConfirm'
+    lore: []
+
+rating:
+  title: 'Rate our support'
+  rows: 3
+  # Stars are placed from this slot to the right
+  first-slot: 11
+  item:
+    material: NETHER_STAR
+    name: '&#FFC93C{stars}'
+    lore: ['', '&fClick to rate']
+
+admin:
+  title: 'Ticket settings'
+  rows: 3
+  max-open:
+    slot: 10
+    material: WRITABLE_BOOK
+    name: '&#55C8FFOpen tickets per player'
+    lore: ['&7Now: &f{value}', '', '&fLeft click: &7+1', '&fRight click: &7-1']
+  cooldown:
+    slot: 11
+    material: CLOCK
+    name: '&#55C8FFCooldown'
+    lore: ['&7Now: &f{value}s', '', '&fLeft click: &7+10s', '&fRight click: &7-10s']
+  auto-close-days:
+    slot: 12
+    material: BARRIER
+    name: '&#55C8FFAuto close'
+    lore: ['&7After: &f{value} days &8(0 = never)', '', '&fLeft click: &7+1', '&fRight click: &7-1']
+  sounds:
+    slot: 13
+    material: NOTE_BLOCK
+    name: '&#55C8FFSounds'
+    lore: ['&7Now: {value}', '', '&fClick to switch']
+  join-reminder:
+    slot: 14
+    material: BELL
+    name: '&#55C8FFJoin reminder'
+    lore: ['&7Now: {value}', '', '&fClick to switch']
+  rating:
+    slot: 15
+    material: NETHER_STAR
+    name: '&#55C8FFRatings'
+    lore: ['&7Now: {value}', '', '&fClick to switch']
+  webhook:
+    slot: 16
+    material: ENDER_EYE
+    name: '&#55C8FFDiscord webhook'
+    lore: ['&7Now: {value}', '', '&fClick to change']
+  categories:
+    slot: 22
+    material: CHEST
+    name: '&#55FF7FCategories'
+    lore: ['&f{count} &7categories', '', '&#55FF7FClick to edit']
+  stats:
+    slot: 4
+    material: BOOK
+    name: '&#FFC93CStatistics'
+    lore: ['&7Open: &f{open}', '&7Claimed: &f{claimed}', '&7Closed: &f{closed}', '&7Rating: &f{rating}']
+
+category-list:
+  title: 'Edit categories'
+  item:
+    lore: ['&7{description}', '', '&fClick to edit']
+  add:
+    material: LIME_DYE
+    name: '&#55FF7FNew category'
+    lore: ['', '&#55FF7FClick to add']
+
+category-edit:
+  title: 'Edit category'
+  rows: 3
+  preview:
+    slot: 4
+    lore: ['&7{description}']
+  name:
+    slot: 10
+    material: NAME_TAG
+    name: '&#55C8FFName'
+    lore: ['&7Now: {value}', '', '&fClick to change']
+  description:
+    slot: 11
+    material: OAK_SIGN
+    name: '&#55C8FFDescription'
+    lore: ['&7Now: &f{value}', '', '&fClick to change']
+  icon:
+    slot: 13
+    material: ITEM_FRAME
+    name: '&#55C8FFIcon'
+    lore: ['&7Now: &f{value}', '', '&fClick with an item in your hand']
+  ask-player:
+    slot: 15
+    material: PLAYER_HEAD
+    name: '&#55C8FFAsk for a player'
+    lore: ['&7Now: {value}', '&7Good for player reports', '', '&fClick to switch']
+  delete:
+    slot: 16
+    material: LAVA_BUCKET
+    name: '&#FF5C5CDelete category'
+    lore: ['&7Old tickets stay', '', '&#FF5C5CClick to delete']
+
+# Buttons and words used in several menus
+common:
+  back:
+    slot: -1
+    material: ARROW
+    name: '&fBack'
+    lore: []
+  previous:
+    material: SPECTRAL_ARROW
+    name: '&fPrevious page'
+    lore: ['&7Page {page}/{pages}']
+  next:
+    material: SPECTRAL_ARROW
+    name: '&fNext page'
+    lore: ['&7Page {page}/{pages}']
+words:
+  'on': '&aOn'
+  'off': '&cOff'
+  none: 'Nobody'
+  all: 'All'
+  not-rated: '&7Not rated'
+  status-OPEN: '&aOpen'
+  status-CLAIMED: '&bIn progress'
+  status-CLOSED: '&cClosed'
+  priority-LOW: '&7Low'
+  priority-NORMAL: '&aNormal'
+  priority-HIGH: '&6High'
+  priority-URGENT: '&cUrgent'
+  sort-PRIORITY: 'Priority'
+  sort-NEWEST: 'Newest'
+  sort-OLDEST: 'Oldest'

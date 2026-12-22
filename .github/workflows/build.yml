@@ -1,0 +1,77 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21', cache: maven }
+      - run: mvn -B clean package
+      - uses: actions/upload-artifact@v4
+        with: { name: TICKET, path: target/TICKET.jar }
+
+  server-test:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { server: paper, version: '1.21.11', java: '21', bot: '1.21.11' }
+          - { server: folia, version: '1.21.11', java: '21', bot: '1.21.11' }
+          - { server: spigot, version: '1.21.11', java: '21', bot: '1.21.11' }
+          - { server: paper, version: '26.4', java: '25', bot: '' }
+    name: ${{ matrix.server }} ${{ matrix.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '${{ matrix.java }}' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - uses: actions/download-artifact@v4
+        with: { name: TICKET }
+      - name: Get server
+        env:
+          SERVER: ${{ matrix.server }}
+          VERSION: ${{ matrix.version }}
+        run: |
+          if [ "$SERVER" = spigot ]; then
+            mkdir bt && cd bt
+            curl -fsSLO https://hub.spigotmc.org/jenkins/job/BuildTools/lastSuccessfulBuild/artifact/target/BuildTools.jar
+            java -jar BuildTools.jar --rev "$VERSION" --output-dir .. --final-name server.jar > build.log 2>&1 || { tail -40 build.log; exit 1; }
+          else
+            api="https://fill.papermc.io/v3/projects/$SERVER"
+            agent="TICKET-build (https://github.com/FightyArchive/TICKET)"
+            # newest release that is or starts with the wanted version, for example 26.4.1 for 26.4
+            v=$(curl -fsSL -A "$agent" "$api" | jq -r --arg v "$VERSION" '[.versions[][]] | map(select((. == $v or startswith($v + ".")) and (test("-") | not))) | first')
+            echo "Testing $SERVER $v"
+            url=$(curl -fsSL -A "$agent" "$api/versions/$v/builds" | jq -r 'first | .downloads["server:default"].url')
+            curl -fsSL -A "$agent" -o server.jar "$url"
+          fi
+      - name: Play
+        run: |
+          (cd test-server && npm install --no-save --no-audit --no-fund mineflayer@4)
+          test-server/run.sh "$PWD/server.jar" "$PWD/TICKET.jar" "${{ matrix.bot }}"
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: server-test
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: TICKET }
+      - run: gh release create "$GITHUB_REF_NAME" TICKET.jar --repo "$GITHUB_REPOSITORY" --generate-notes
+        env: { GH_TOKEN: '${{ github.token }}' }

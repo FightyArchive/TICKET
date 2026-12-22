@@ -1,0 +1,46 @@
+# Most of this can be changed ingame with /ticket admin
+settings:
+  # Unfinished tickets one player may have at the same time
+  max-open: 3
+  # Seconds between two new tickets
+  cooldown: 60
+  # Shortest allowed ticket text
+  min-length: 10
+  # Close tickets nobody wrote in for this many days (0 = never)
+  auto-close-days: 7
+  sounds: true
+  # Tell players and staff about unread tickets when they join
+  join-reminder: true
+  # Let players rate the support after a ticket was closed
+  rating: true
+
+# Paste a Discord webhook link to get new tickets in a channel. Empty = off
+discord-webhook: ''
+
+# Up to 21 categories
+categories:
+  bug:
+    name: '&#55FF7FBug report'
+    icon: SPIDER_EYE
+    description: 'Something is broken'
+    ask-player: false
+  report:
+    name: '&#FF5C5CPlayer report'
+    icon: IRON_SWORD
+    description: 'Report a rule breaker'
+    ask-player: true
+  question:
+    name: '&#55C8FFQuestion'
+    icon: OAK_SIGN
+    description: 'You need help with something'
+    ask-player: false
+  refund:
+    name: '&#FFC93CRefund'
+    icon: CHEST
+    description: 'You lost items or money'
+    ask-player: false
+  other:
+    name: '&#C9A7FFOther'
+    icon: PAPER
+    description: 'Everything else'
+    ask-player: false

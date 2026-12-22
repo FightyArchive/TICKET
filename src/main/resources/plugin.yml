@@ -1,0 +1,24 @@
+name: TICKET
+version: '${project.version}'
+main: de.fightyfinn.ticket.TicketPlugin
+author: FightyFinn
+api-version: '1.21'
+folia-supported: true
+description: Ingame ticket system with chest menus
+commands:
+  ticket:
+    description: Open the ticket menu
+    usage: /ticket [create|list|view|reply|close|staff|admin|reload]
+    aliases: [tickets, support]
+permissions:
+  ticket.use:
+    description: Create and answer own tickets
+    default: true
+  ticket.staff:
+    description: See, claim, answer and close all tickets
+    default: op
+  ticket.admin:
+    description: Settings, categories, deleting tickets, reload
+    default: op
+    children:
+      ticket.staff: true
