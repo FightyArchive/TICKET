@@ -148,12 +148,12 @@ confirm:
   title-delete: 'Delete ticket #{id}?'
   title-category: 'Delete this category?'
   rows: 3
-  no:
+  cancel:
     slot: 11
     material: RED_STAINED_GLASS_PANE
     name: '&#FF5C5CCancel'
     lore: []
-  yes:
+  accept:
     slot: 15
     material: LIME_STAINED_GLASS_PANE
     name: '&#55FF7FConfirm'

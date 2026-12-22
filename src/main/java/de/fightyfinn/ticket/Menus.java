@@ -259,8 +259,8 @@ final class Menus {
 
     void confirm(Player p, String title, Runnable yes, Runnable no) {
         Menu m = new Menu(title, g().rows("confirm"));
-        button(m, "confirm.no", c -> no.run());
-        button(m, "confirm.yes", c -> yes.run());
+        button(m, "confirm.cancel", c -> no.run());
+        button(m, "confirm.accept", c -> yes.run());
         open(p, m);
     }
 

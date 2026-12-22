@@ -108,6 +108,14 @@ class TicketTest {
     }
 
     @Test
+    void menuKeysAreNotReadAsBooleans() throws Exception {
+        // YAML turns unquoted yes/no/on/off into true/false, and the item then silently disappears.
+        YamlConfiguration y = YamlConfiguration.loadConfiguration(Path.of("src/main/resources/gui.yml").toFile());
+        assertNotNull(y.getConfigurationSection("confirm.accept"));
+        for (String key : y.getKeys(true)) assertFalse(key.matches("(.*\\.)?(true|false)(\\..*)?"), key);
+    }
+
+    @Test
     void webhookIsSafe() {
         assertTrue(Discord.valid("https://discord.com/api/webhooks/123/ab-C_d"));
         assertFalse(Discord.valid("https://evil.example/api/webhooks/123/abc"));
